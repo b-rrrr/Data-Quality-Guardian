@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}QA Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="glass section">
+    <h1>QA Dashboard</h1>
+    <p><b>Overall Data Quality Score:</b> {{ score }}</p>
+
+    <ul>
+        {% for k, v in issues.items() %}
+        <li>{{ k }}: {{ v }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<!-- ================= BEFORE ================= -->
+<div class="glass section">
+    <h2>Before Cleaning (Original Dataset)</h2>
+
+    <div style="overflow-x:auto">
+        <div class="table-container">
+        <table>
+            <tr>
+                {% for col in original_columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for row in original_rows %}
+            <tr>
+                {% for col in original_columns %}
+                    {% if row[col] == "" %}
+                        <td class="null-critical"></td>
+                    {% else %}
+                        <td>{{ row[col] }}</td>
+                    {% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </div>
+</div>
+
+<!-- ================= AFTER ================= -->
+<div class="glass section">
+    <h2>After Cleaning & Enrichment</h2>
+
+    <div style="overflow-x:auto">
+        <div class="table-container">
+        <table>
+            <tr>
+                {% for col in enriched_columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+
+            {% for row in enriched_rows %}
+            <tr>
+                {% for col in enriched_columns %}
+                    <td>{{ row[col] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+<div class="glass section">
+    <h2>Data QA Copilot</h2>
+
+    <div id="chat-box" style="height:300px; overflow-y:auto; margin-bottom:10px;">
+    </div>
+
+    <input id="chat-input" type="text" placeholder="Ask about data quality..." />
+    <button onclick="sendChat()">Ask</button>
+</div>
+
+<script>
+function sendChat() {
+    const input = document.getElementById("chat-input");
+    const message = input.value;
+    input.value = "";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+    })
+    .then(res => res.json())
+    .then(data => {
+        const box = document.getElementById("chat-box");
+        box.innerHTML += `<p><b>You:</b> ${message}</p>`;
+        box.innerHTML += `<p><b>Copilot:</b> ${data.reply}</p>`;
+        box.scrollTop = box.scrollHeight;
+    });
+}
+</script>

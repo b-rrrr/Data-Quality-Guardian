@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Company Overview{% endblock %}
+
+{% block content %}
+
+<!-- ================= COMPANY HERO ================= -->
+<div class="glass section company-hero">
+    <div class="company-left">
+        <div class="company-icon">🏢</div>
+        <div>
+            <h1>{{ company.name }}</h1>
+            <div class="tags">
+                <span class="tag">{{ company.industry_clean or "Unknown Industry" }}</span>
+            </div>
+            <p class="company-description">
+                {{ company.description or "No description available." }}
+            </p>
+        </div>
+    </div>
+
+    <div class="company-meta">
+        <div><span>Founded</span><b>{{ company.founded or "—" }}</b></div>
+        <div><span>Employees</span><b>{{ company.employees or "—" }}</b></div>
+        <div><span>HQ</span><b>{{ company.headquarters or "—" }}</b></div>
+    </div>
+</div>
+
+<!-- ================= DATA INSIGHTS ================= -->
+<div class="section glass">
+    <h2>Data Insights</h2>
+
+    <div class="charts">
+        <div class="chart-box">Industry Distribution</div>
+        <div class="chart-box">Tech Stack Usage</div>
+        <div class="chart-box">Growth Trend</div>
+    </div>
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+<div class="section">
+    <h2>Products & Services</h2>
+    <div class="card-grid">
+        {% for product in company.products %}
+        <div class="card">
+            <h4>{{ product.name }}</h4>
+            <p>{{ product.category }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- ================= KEY PEOPLE ================= -->
+<div class="section">
+    <h2>Key People</h2>
+    <div class="card-grid">
+        {% for person in company.people %}
+        <div class="card">
+            <h4>{{ person.name }}</h4>
+            <p>{{ person.title }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
